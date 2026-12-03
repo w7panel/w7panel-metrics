@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { loadMarketPlugins, pluginMenuUrl, pluginRows, pluginUpgrades } from './api.js'
+import { APP_GROUPS_PATH, loadMarketPlugins, pluginMenuUrl, pluginRows, pluginUpgrades } from './api.js'
+
+test('plugin installation state uses the current AppGroup API group', () => {
+  assert.equal(APP_GROUPS_PATH, '/apis/w7panel.com/v1alpha1/namespaces/default/appgroups')
+})
 
 test('plugin menu opens the installed application route', () => {
   assert.equal(pluginMenuUrl('metrics-audit'), '/appgroup/metrics-audit/micro')

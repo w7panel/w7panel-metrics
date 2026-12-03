@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 修复监控插件卸载后仍显示“已安装”：插件列表改为读取现用 `appgroups.w7panel.com`。此前页面读取遗留 `appgroups.w7panel.w7.com`，新组对象卸载成功后仍会被旧对象误判为已安装。
+
 - 为 Sysbox 恢复告警增加 Alertmanager 与企业微信机器人转发器，Webhook 从现有 Kubernetes Secret 读取。此前仅有规则评估和可选 Alertmanager 地址，218 无通知服务，恢复故障无法送达企业微信群。
 
 - 修复监控插件“应用菜单”切走当前监控管理页后只能用浏览器返回的问题：在新标签页打开独立插件应用，保留原列表标签页供直接返回。

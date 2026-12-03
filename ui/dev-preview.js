@@ -30,7 +30,7 @@ export function createDevPreview() {
   const resources = new Map([
     ['/api/v1/nodes', { items: nodes }],
     ['/api/v1/pods', { items: pods }],
-    ['/apis/w7panel.w7.com/v1alpha1/namespaces/default/appgroups', { items: [] }],
+    ['/apis/w7panel.com/v1alpha1/namespaces/default/appgroups', { items: [] }],
   ])
   const response = data => new Response(JSON.stringify({ data }), { headers: { 'Content-Type': 'application/json' } })
 

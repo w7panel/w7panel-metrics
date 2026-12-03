@@ -2,6 +2,7 @@ import { createDevPreview } from './dev-preview.js'
 
 const preview = import.meta.env?.DEV ? createDevPreview() : null
 const props = () => window.__POWERED_BY_WUJIE__ ? window.$wujie?.props || {} : window.microData?.cd || preview || {}
+export const APP_GROUPS_PATH = '/apis/w7panel.com/v1alpha1/namespaces/default/appgroups'
 
 export function isDevPreview() {
   return Boolean(preview && !window.__POWERED_BY_WUJIE__ && !window.microData?.cd)

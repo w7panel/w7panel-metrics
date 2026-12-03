@@ -50,7 +50,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { Message } from '@arco-design/web-vue'
-import { appHandles, k8sGet, loadMarketPlugins, pluginMenuUrl, pluginRows, pluginUpgrades } from './api'
+import { APP_GROUPS_PATH, appHandles, k8sGet, loadMarketPlugins, pluginMenuUrl, pluginRows, pluginUpgrades } from './api'
 
 const rows = ref([]), loading = ref(false), error = ref(''), keyword = ref(''), collapsed = ref(false)
 const upgrades = ref({}), upgradeDetail = ref({ show: false, version: '', description: '' })
@@ -64,7 +64,7 @@ async function refresh() {
   try {
     const [market, groups] = await Promise.all([
       loadMarketPlugins(),
-      k8sGet('/apis/w7panel.w7.com/v1alpha1/namespaces/default/appgroups'),
+      k8sGet(APP_GROUPS_PATH),
     ])
     rows.value = pluginRows(market, groups?.items || [])
     upgrades.value = await pluginUpgrades(rows.value, appHandles().checkInstalledAppUpgrade)
